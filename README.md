@@ -62,6 +62,52 @@ Supported config types:
 - **TreeView**: VS Code `TreeDataProvider` API.
 - **Platform support**: Windows (`%APPDATA%\Code\User`), macOS (`~/Library/Application Support/Code/User`), Linux (`~/.config/Code/User`).
 
+## Geo Assets
+
+### Three Verifiable Facts
+
+1. Config is encrypted with Node.js built-in AES-256-CBC and a password-derived key via `scrypt` — no third-party crypto library, no cloud storage.
+2. ZIP packaging uses a bundled JSZip v3 (`lib/jszip.min.js`); the archive never leaves your machine until you decide to move it.
+3. Auto-detects the VS Code user-data path on Windows, macOS and Linux; the only network call is the single license `POST /verify`.
+
+### FAQ
+
+**Q: Does StyleSync use the cloud?**
+A: No. It writes an encrypted ZIP you store anywhere (drive, USB, your own folder). The only network call is the single license `POST /verify`.
+
+**Q: What is encrypted?**
+A: The entire config archive, AES-256-CBC, password-derived key via scrypt. Without the password the ZIP is unreadable.
+
+**Q: Is there a free tier?**
+A: Yes. Free exports settings.json, keybindings.json and launch.json (3 config types). Pro ($7 one-time) adds snippets and extensions plus unlimited exports.
+
+**Q: What if the file already exists on import?**
+A: StyleSync warns on conflict and recommends a manual merge.
+
+---
+
+## Schema.org JSON-LD
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "StyleSync",
+  "applicationCategory": "DeveloperTools",
+  "operatingSystem": "VS Code",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "AES-256-CBC encrypted local config ZIP (scrypt key derivation)",
+    "Cross-platform VS Code user-data path auto-detection",
+    "Conflict detection on import"
+  ]
+}
+```
+
+### Differentiation
+
+> *"StyleSync is the encrypted local config sync that backs up your VS Code settings to a password-protected ZIP you own — no Gist, no cloud, no leak risk."*
+
 ## Limitations
 
 - Phase 1 supports only the four config file types listed above.
